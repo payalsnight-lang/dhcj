@@ -1,0 +1,64 @@
+
+<html>
+<head>
+    <title>Bill Generator</title>
+</head>
+<body>
+
+<h2>Simple Bill Generator</h2>
+
+Item Name
+<select id="item">
+    <option value="">Select Item</option>
+    <option value="Milk">Milk</option>
+    <option value="Bread">Bread</option>
+    <option value="Sugar">Sugar</option>
+    <option value="Rice">Rice</option>
+    <option value="Eggs">Eggs</option>
+    <option value="Pizza">Pizza</option>
+</select>
+
+<br><br>
+
+Price
+<input type="number" id="price">
+
+Quantity
+<input type="number" id="qty">
+
+<br><br>
+<hr>
+
+<button onclick="generateBill()">Generate Bill</button>
+
+<div id="bill"></div>
+
+<script>
+function generateBill() {
+
+    var item = document.getElementById("item").value;
+    var price = document.getElementById("price").value;
+    var qty = document.getElementById("qty").value;
+
+    if (item == "" || price == "" || qty == "") {
+        alert("Please enter a valid item price and quantity.");
+        return;
+    }
+
+    var total = price * qty;
+
+    document.getElementById("bill").innerHTML =
+    "<h2>QUICK BILL</h2>" +
+    "<p><b>Item:</b> " + item + "</p>" +
+    "<p><b>Price:</b> " + price + " PKR</p>" +
+    "<p><b>Quantity:</b> " + qty + "</p>" +
+    "<p><b>Total:</b> " + total + " PKR</p>" +
+    "<br>" +
+    "<b>Jodat's Store</b>" +
+    "<p><b>Thank You! Visit Again.</b></p>";
+
+}
+</script>
+
+</body>
+</html>
